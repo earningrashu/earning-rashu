@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>Earning Rashu | Web3 Task Center</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#fff;font-family:Arial,sans-serif;padding:22px 15px}
+.container{max-width:540px;margin:auto}
+header{text-align:center;padding:22px 0}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px;color:#55a7ff}
+.tag{color:#9aa8bd;font-size:12px;margin-top:8px}
+.hero{background:linear-gradient(135deg,#142c50,#17213b);padding:25px 20px;border-radius:18px;margin:15px 0 25px}
+.hero h1{font-size:25px;margin:0 0 10px}
+.hero p{color:#c1ccdc;font-size:14px;line-height:1.6}
+.section{font-size:13px;color:#91a5c3;font-weight:bold;margin:25px 0 12px}
+.task{background:#131d30;border:1px solid #263650;border-radius:13px;padding:15px;margin:11px 0;display:flex;align-items:center;gap:12px}
+.symbol{font-size:24px}
+.info{flex:1}
+.info strong{font-size:14px}
+.info small{display:block;color:#98a8bf;margin-top:5px;font-size:12px}
+.task button{background:#2775ed;color:white;border:0;padding:10px 13px;border-radius:8px;font-weight:bold}
+.task button.done{background:#167b55}
+.progress{height:7px;background:#27344a;border-radius:20px;overflow:hidden;margin-top:12px}
+.bar{height:100%;width:0;background:#35ce91;transition:.3s}
+.unlock{width:100%;padding:16px;border:0;border-radius:12px;background:#2775ed;color:white;font-weight:bold;font-size:16px;margin-top:18px}
+.unlock:disabled{background:#344156;color:#aab4c3}
+.note{font-size:12px;line-height:1.6;color:#9aa8bd;text-align:center;margin-top:17px}
+footer{text-align:center;color:#64748b;font-size:12px;padding:30px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<div class="logo">⚡ EARNING RASHU</div>
+<div class="tag">WEB3 • CRYPTO • AIRDROP COMMUNITY</div>
+</header>
+
+<div class="hero">
+<h1>Complete Tasks & Unlock Links</h1>
+<p>Join our social communities and stay updated with the latest Web3 opportunities.</p>
+<strong>🎁 Complete all tasks to unlock access</strong>
+</div>
+
+<div class="section">YOUR SOCIAL TASKS</div>
+<div id="tasks"></div>
+
+<div class="section">YOUR PROGRESS</div>
+<div id="progressText">0 / 4 tasks completed</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<button class="unlock" id="unlock" disabled>🔒 COMPLETE TASKS FIRST</button>
+
+<p class="note">Task completion is self-confirmed in this starter version. It does not independently verify follows, subscriptions or group membership.</p>
+
+<footer>© 2026 Earning Rashu. All rights reserved.</footer>
+</div>
+
+<script>
+const tasks = [
+ {name:"Follow Earning Rashu on X",desc:"Follow our official X account",icon:"𝕏",url:"https://x.com/EarningRashu"},
+ {name:"Join Telegram Channel",desc:"Get Web3 and airdrop updates",icon:"✈️",url:"https://t.me/earningrashubd"},
+ {name:"Join Telegram Community",desc:"Connect with our community",icon:"👥",url:"https://t.me/earingrashuhelp"},
+ {name:"Subscribe on YouTube",desc:"Watch our latest videos",icon:"▶️",url:"https://youtube.com/c/earningrashu"}
+];
+
+const completed = new Set();
+const container = document.getElementById("tasks");
+
+tasks.forEach((task,i)=>{
+ const card=document.createElement("div");
+ card.className="task";
+ const symbol=document.createElement("div");
+ symbol.className="symbol";
+ symbol.textContent=task.icon;
+ const info=document.createElement("div");
+ info.className="info";
+ const title=document.createElement("strong");
+ title.textContent=task.name;
+ const desc=document.createElement("small");
+ desc.textContent=task.desc;
+ info.append(title,desc);
+ const btn=document.createElement("button");
+ btn.textContent="OPEN";
+ btn.onclick=()=>{
+   if(completed.has(i))return;
+   window.open(task.url,"_blank","noopener");
+   if(confirm("Did you complete this task?")){
+     completed.add(i);
+     btn.textContent="✓ DONE";
+     btn.classList.add("done");
+     update();
+   }
+ };
+ card.append(symbol,info,btn);
+ container.append(card);
+});
+
+function update(){
+ const count=completed.size;
+ document.getElementById("progressText").textContent=count+" / "+tasks.length+" tasks completed";
+ document.getElementById("bar").style.width=(count/tasks.length*100)+"%";
+ const unlock=document.getElementById("unlock");
+ unlock.disabled=count!==tasks.length;
+ unlock.textContent=count===tasks.length?"🔓 UNLOCK MAIN LINK":"🔒 COMPLETE TASKS FIRST";
+}
+
+document.getElementById("unlock").onclick=()=>{
+ alert("Main link is not configured yet. Add your destination link in the website settings before publishing.");
+};
+</script>
+</body>
+</html>
